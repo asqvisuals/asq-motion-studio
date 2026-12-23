@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asq-motion-studio"
+version = "1.0.0"
+description = "Code-generated 2D editorial motion graphics, UI choreography, procedural audio & narration sync."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "skia-python>=130.0",
+    "uharfbuzz>=0.40",
+    "opencv-python-headless>=4.9",
+    "Pillow>=10.0",
+    "soundfile>=0.12",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

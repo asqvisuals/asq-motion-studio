@@ -1,0 +1,4 @@
+# Optional local narration & word-level alignment dependencies
+# Download Kokoro-82M model weights separately from official Apache-2.0 release.
+kokoro-onnx>=0.4
+faster-whisper>=1.1

@@ -1,0 +1,8 @@
+# Core 2D motion, audio DSP, typography & QA dependencies (Windows Python 3.12+)
+numpy>=1.26
+scipy>=1.11
+skia-python>=130.0
+uharfbuzz>=0.40
+opencv-python-headless>=4.9
+Pillow>=10.0
+soundfile>=0.12
