@@ -1,5 +1,11 @@
 # Changelog
 
+## Showcase update — 25 Dec 2026
+
+- Five original polished motion examples covering science, historical editorial, mechanism kinematics, geographical data and business education.
+- Curated gallery with compact MP4 previews, source files, and references. All five polished videos rendered and decoded in a Linux cloud environment; Windows retest pending.
+- Existing quick-start examples and core modules unchanged.
+
 ## Preview Release (Local Review Candidate)
 ### Added
 - `examples/03_enquiry_to_action_12s/` — third runnable technical demo (*"From enquiry to action"*, `12.0s`, `1080×1920`, `30 fps`, fictional enquiry data, procedural audio mastered below `-1.0 dBTP`).

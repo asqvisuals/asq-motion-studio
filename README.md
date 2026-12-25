@@ -6,7 +6,29 @@ An open-source Python toolkit for creating 2D motion graphics, animated interfac
 
 ASQ Motion Studio gives developers and creators deterministic, code-first building blocks for vertical and horizontal 2D video: Skia vector rendering, HarfBuzz text shaping, damped spring motion, procedural audio mastering, and automated technical QA. New video projects are authored in Python (directly or with a coding assistant).
 
-![From enquiry to action technical demo preview](docs/enquiry_to_action_preview.jpg)
+## Motion showcase
+
+![Five distinct films rendered with ASQ Motion Studio](docs/showcase/gallery.jpg)
+
+Five original short films, built from code with the same motion and audio building blocks. Click a film to watch its MP4 preview, or open its example folder to reproduce the full 720p render.
+
+| Film | Style | Watch | Source |
+|---|---|---|---|
+| **Light, recombined** | Science / optics | [▶ MP4 · 10.0s](docs/showcase/light-recombined.mp4) | [Python example](examples/04_light_and_colour/) |
+| **A message without a messenger** | History / editorial | [▶ MP4 · 10.8s](docs/showcase/the-telegraph.mp4) | [Python example](examples/05_historical_telegraph/) |
+| **A spin becomes a step** | Engineering / mechanism | [▶ MP4 · 11.4s](docs/showcase/geneva-drive.mp4) | [Python example](examples/06_information_geneva_drive/) |
+| **Below Everest** | Data storytelling / geography | [▶ MP4 · 10.5s](docs/showcase/below-everest.mp4) | [Python example](examples/08_ocean_depth_atlas/) |
+| **Revenue is not profit** | Business / education | [▶ MP4 · 9.6s](docs/showcase/revenue-to-profit.mp4) | [Python example](examples/07_business_unit_economics/) |
+
+All five are original procedural artwork with synchronized sound. The compact 540p previews are included so you can inspect the results without installing the toolkit. The runnable examples generate 1280 × 720, 30 fps MP4 files.
+
+After completing the setup below, run any selected example from the repository root. For example:
+
+```powershell
+.\.venv\Scripts\python.exe .\examples\04_light_and_colour\render_polished.py
+```
+
+See each example's README for fonts and factual references. The five showcase films were rendered and fully decoded in a Linux cloud environment; their Windows compatibility has not yet been independently retested.
 
 ## Features
 
@@ -40,7 +62,7 @@ ffprobe -version
 
 `setup_windows.ps1` verifies both `ffmpeg` and `ffprobe` are on `PATH`, creates an isolated `.venv`, installs dependencies from `requirements.txt`, and exits non-zero if any step fails.
 
-## Example Gallery
+## Quick-start technical examples
 
 | Demo | Duration | Audio | Command Sequence | Output Path |
 |---|---|---|---|---|
@@ -67,7 +89,9 @@ Diagonal ivory paper-cut peel over dark ground with procedural grain and serif k
 
 ### 3. From enquiry to action (`12.0s`, with audio)
 
-Technical demo showing a fictional enquiry morphing into a structured client record and vertical workflow rail with synchronized procedural audio (preview image above).
+Technical demo showing a fictional enquiry morphing into a structured client record and vertical workflow rail with synchronized procedural audio.
+
+![Technical demo preview](docs/enquiry_to_action_preview.jpg)
 
 ```powershell
 .\.venv\Scripts\python.exe .\examples\03_enquiry_to_action_12s\build_audio.py
@@ -92,7 +116,8 @@ asq-motion-studio/
 ├── docs/
 │   ├── banner.jpg
 │   ├── banner.svg
-│   └── enquiry_to_action_preview.jpg
+│   ├── enquiry_to_action_preview.jpg
+│   └── showcase/               # Curated, compact playable MP4 previews
 ├── src/asq_motion_studio/
 │   ├── __init__.py
 │   ├── motion_helpers.py
@@ -112,9 +137,12 @@ asq-motion-studio/
     │   └── render_opening.py
     ├── 02_editorial_2d_film/
     │   └── render_editorial_demo.py
-    └── 03_enquiry_to_action_12s/
-        ├── build_audio.py
-        └── render_demo.py
+    ├── 03_enquiry_to_action_12s/
+    ├── 04_light_and_colour/
+    ├── 05_historical_telegraph/
+    ├── 06_information_geneva_drive/
+    ├── 07_business_unit_economics/
+    └── 08_ocean_depth_atlas/
 ```
 
 ## Compatibility
@@ -122,7 +150,8 @@ asq-motion-studio/
 - **Validated Environment:** Windows 11, Python `3.12.16` (via `uv` into `.venv`), FFmpeg `8.1`, and FFprobe `8.1` on 25 Dec 2026.
   - The two original demos (`01_ui_opening_5s`, `02_editorial_2d_film`) passed at commit `a51c489b7e082d6272bb64904af4cc0e023c7e13`.
   - The third technical demo (`03_enquiry_to_action_12s`) passed in the local release candidate (`-15.0 LUFS`, `-2.5 dBFS` true peak).
-- **Untested:** Optional narration (`-WithNarration`, Kokoro-82M weights, and `faster-whisper`), macOS, Linux, and other Python/FFmpeg versions have not been verified in this preview test.
+- **Showcase render check:** Five polished example films were rendered and fully decoded on Linux using the core Python dependencies and FFmpeg; tested with installed TTF font overrides. This does not establish full platform compatibility.
+- **Untested:** Optional narration (`-WithNarration`, Kokoro-82M weights, and `faster-whisper`), macOS, and the new showcase films on Windows.
 
 ## Optional Narration
 
@@ -154,4 +183,4 @@ MIT-licensed source code; ASQ Visuals brand assets are excluded from the code li
 - External dependencies & model notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 - Release history: [CHANGELOG.md](CHANGELOG.md)
 
-Contributions, bug reports, and documentation improvements are welcome via pull request. Please keep generated media, virtual environments, model weights, credentials, and personal paths out of commits.
+Contributions, bug reports, and documentation improvements are welcome via pull request. Please keep generated output folders, virtual environments, model weights, credentials, and personal paths out of commits. Only small, intentionally curated preview media belongs in `docs/showcase/`.

@@ -13,3 +13,6 @@ previews/
 *.mp4
 *.onnx
 *.bin
+
+# Deliberately curated public showcase previews only
+!docs/showcase/*.mp4
