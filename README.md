@@ -2,7 +2,7 @@
 
 ![ASQ Motion Studio](docs/banner.jpg)
 
-**Tested preview release (Windows 11 core workflow).** Core 2D examples passed on Windows 11 with Python `3.12.16` and FFmpeg `8.1` at commit `a51c489b7e082d6272bb64904af4cc0e023c7e13` on 25 Dec 2026. Optional narration (`-WithNarration`, Kokoro-82M weights, and `faster-whisper`) was **not** tested in that run. Support for macOS, Linux, or other configurations has not been verified. See [agent skill](SKILL.md) and [CHANGELOG.md](CHANGELOG.md).
+**Tested preview release (Windows 11 core workflow).** The two original examples (`01_ui_opening_5s`, `02_editorial_2d_film`) passed on Windows 11 with Python `3.12.16` and FFmpeg `8.1` at commit `a51c489b7e082d6272bb64904af4cc0e023c7e13` on 25 Dec 2026; the third technical demo (`03_enquiry_to_action_12s`) was tested in the local release candidate. Optional narration (`-WithNarration`, Kokoro-82M weights, and `faster-whisper`) was **not** tested in that run. Support for macOS, Linux, or other configurations has not been verified. See [agent skill](SKILL.md) and [CHANGELOG.md](CHANGELOG.md).
 
 **Code-generated 2D editorial motion graphics, UI choreography, procedural sound design, and optional audio-first narration sync — built for Windows.**
 
@@ -70,7 +70,7 @@ Set model paths via environment variables (never hardcoded):
 
 ### Troubleshooting Setup
 - **`ffmpeg` or `ffprobe` not found:** run `winget install Gyan.FFmpeg` and open a **new** PowerShell window so `PATH` refreshes.
-- **Script execution policy error:** run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` or invoke `powershell -ExecutionPolicy Bypass -File .\setup_windows.ps1`.
+- **Script execution policy error:** inspect `setup_windows.ps1` first, review Microsoft's [about_Execution_Policies](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies) documentation, or run the individual `uv` / `python -m venv` commands manually instead of relaxing global or user execution policy.
 - **Install failure:** read the step name and exit code printed by `setup_windows.ps1`, delete `.venv` if partially created, and re-run after resolving network or Python errors.
 
 ## License & Third-Party Notices

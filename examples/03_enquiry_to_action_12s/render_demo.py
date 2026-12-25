@@ -349,6 +349,14 @@ def main():
         render_video(OUT_DIR / "proof_transition_3s.mp4", 2.0, 5.0, None, [2.15, 2.60, 3.20, 4.10])
     else:
         audio = ASSETS / "master_audio_enquiry_12s.wav"
+        if not audio.exists():
+            print(
+                f"ERROR: Missing audio file: {audio}\n"
+                "Run build_audio.py first before rendering the full demo:\n"
+                "  .\\.venv\\Scripts\\python.exe .\\examples\\03_enquiry_to_action_12s\\build_audio.py",
+                file=sys.stderr,
+            )
+            sys.exit(1)
         render_video(OUT_DIR / "From-Enquiry-To-Action-12s.mp4", 0.0, DUR, audio, [0.90, 2.60, 4.10, 6.50, 8.10, 10.60])
 
 

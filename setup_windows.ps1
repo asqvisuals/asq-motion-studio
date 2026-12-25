@@ -5,14 +5,18 @@
 $ErrorActionPreference = "Stop"
 Write-Host "=== ASQ Motion Studio — Portable Windows Setup ===" -ForegroundColor Cyan
 
-# Check external media tools explicitly
-$hasFfmpeg = [bool](Get-Command ffmpeg -ErrorAction SilentlyContinue)
-$hasFfprobe = [bool](Get-Command ffprobe -ErrorAction SilentlyContinue)
-if (-not $hasFfmpeg) {
-    Write-Warning "FFmpeg was not found on PATH. Video encoding and audio mastering will fail until installed (e.g., winget install Gyan.FFmpeg)."
+# Require external media tools before creating venv or reporting success
+$missingTools = @()
+if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
+    $missingTools += "ffmpeg"
 }
-if (-not $hasFfprobe) {
-    Write-Warning "FFprobe was not found on PATH. QA verification checks will fail until installed (included with Gyan.FFmpeg)."
+if (-not (Get-Command ffprobe -ErrorAction SilentlyContinue)) {
+    $missingTools += "ffprobe"
+}
+if ($missingTools.Count -gt 0) {
+    $list = $missingTools -join ", "
+    Write-Error "Missing required tool(s) on PATH: $list. Install FFmpeg/FFprobe (e.g., winget install Gyan.FFmpeg), reopen PowerShell, and re-run setup_windows.ps1."
+    exit 1
 }
 
 function Invoke-Checked {
@@ -59,6 +63,3 @@ if (-not (Test-Path $venvPy)) {
 }
 
 Write-Host "Setup complete! Run examples with: .\.venv\Scripts\python.exe" -ForegroundColor Green
-if (-not ($hasFfmpeg -and $hasFfprobe)) {
-    Write-Warning "Reminder: install FFmpeg & FFprobe and reopen PowerShell before rendering examples."
-}
