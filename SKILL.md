@@ -14,5 +14,4 @@ Use this repository as a 2D production toolkit, not a one-click video generator.
 
 Use original or licensed assets and log attribution. Never include secrets, client data or personal paths in public outputs.
 
-## Output branding
-All generated videos, images, captions and audio must be unbranded by default. Never add ASQ logos, watermarks, credits, end cards or promotional links to user outputs. Add only branding explicitly requested by the user. Repository branding and required source-code license notices are separate from rendered outputs.
+Outputs are unbranded by default; apply project-specific branding when requested.
